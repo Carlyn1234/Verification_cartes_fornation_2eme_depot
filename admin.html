@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BMD 2026 · Réponses du 2e site (administration)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a12);--ink:light-dark(#122016,#e8f1ea);--soft:light-dark(#4a5a4e,#a9bcad);--green:#2f7d3a;--deep:light-dark(#1f5a29,#153d1c);--line:light-dark(#d6e3d8,#2a3d2e);--panel:light-dark(#f2f7f2,#16241a);--red:#c8102e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:26px 20px}
+header h1{margin:6px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.1}
+main{max-width:640px;margin:0 auto;padding:26px 20px 40px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+label{font-weight:700;display:block;margin-bottom:8px}
+input{width:100%;font:16px system-ui;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;text-decoration:none}
+a.sec{background:transparent;color:var(--green);border:2px solid var(--green)}
+a[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+</style>
+</head>
+<body>
+<header><div style="opacity:.85;font-weight:600">Bibliothèque Municipale de Delmas · Formation 2026</div><h1>Réponses des apprenants · 2e site</h1></header>
+<main>
+<div class="box">
+<label for="cle">Clé administrateur</label>
+<input id="cle" type="password" autocomplete="off" placeholder="Votre clé">
+<div class="row">
+<a class="btn" id="dl" aria-disabled="true" target="_blank" rel="noopener">Télécharger les réponses (Excel)</a>
+<a class="btn sec" id="st" aria-disabled="true" target="_blank" rel="noopener">Voir le bilan</a>
+</div>
+<p class="note">Le fichier téléchargé (.csv) s'ouvre directement dans Excel. Les réponses restent stockées dans votre tableur Google, jamais sur GitHub. Sans la bonne clé, rien n'est accessible.</p>
+</div>
+</main>
+<script>
+{
+const E='https://script.google.com/macros/s/AKfycbx8kcmKpNUgvJDDncm6zYC2_Zf3dYn9rt8bOdC-lHTFfFIDxZoKGq2PIOFzZfMMnnt8/exec';
+const cle=document.getElementById('cle'),dl=document.getElementById('dl'),st=document.getElementById('st');
+const maj=()=>{const k=cle.value.trim();for(const [a,act] of [[dl,'export'],[st,'stats']]){if(k){a.href=E+'?action='+act+'&site=2&cle='+encodeURIComponent(k);a.setAttribute('aria-disabled','false')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}}};
+cle.addEventListener('input',maj);maj();
+}
+</script>
+</body>
+</html>
